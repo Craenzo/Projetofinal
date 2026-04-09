@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBJECT 217 - Site Oficial</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        :root {
+            --cor-detalhe: #00d4ff; 
+            --bg-dark: #0b0e11;
+            --card-bg-elevated: #1c2126; 
+            --borda-aco: #3e4756;        
+            --texto-nome: #ffffff;
+            --texto-cargo: #00d4ff;      
+            --texto-desc: #a0aec0;       
+        }
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            scroll-behavior: smooth; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+
+        /* Navbar */
+        .navbar { 
+            background-color: rgba(0,0,0,0.8) !important; 
+            border-bottom: 2px solid var(--cor-detalhe); 
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        .nav-link { font-weight: bold; text-transform: uppercase; transition: 0.3s; color: #ccc !important; }
+        .nav-link:hover { color: var(--cor-detalhe) !important; }
+        
+        /* Botão Discord Customizado */
+        .nav-login { 
+            border: 1px solid #5865F2; 
+            border-radius: 4px; 
+            background: rgba(88, 101, 242, 0.1);
+            color: white !important;
+        }
+        .nav-login:hover { 
+            background: #5865F2; 
+            box-shadow: 0 0 15px #5865F2;
+            color: #fff !important; 
+        }
+
+        /* Estilo Agente Logado */
+        .agente-status {
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+            border-left: 2px solid var(--cor-detalhe);
+            margin-left: 15px;
+        }
+        .agente-img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--cor-detalhe);
+            margin-right: 10px;
+        }
+        .agente-nome {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--cor-detalhe);
+        }
+
+        /* Hero com Vídeo de Fundo */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65); 
+            z-index: 2;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 3;
+        }
+
+        .btn-main {
+            background: var(--cor-detalhe);
+            color: #0b0e11; font-weight: 800; border-radius: 2px;
+            padding: 15px 40px; border: none; letter-spacing: 2px; transition: 0.3s;
+        }
+        .btn-main:hover {
+            background: white; box-shadow: 0 0 20px var(--cor-detalhe); transform: scale(1.05);
+            text-decoration: none; color: #000;
+        }
+
+        .section-padding { padding: 100px 0; }
+
+        .img-game {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 2px solid var(--borda-aco);
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .img-game:hover {
+            border-color: var(--cor-detalhe);
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Criadores */
+        .creator-card {
+            background: var(--card-bg-elevated);
+            padding: 40px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--borda-aco);
+            transition: all 0.4s;
+            height: 100%;
+        }
+        .creator-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cor-detalhe);
+        }
+        .creator-img {
+            width: 120px; height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #2d3748;
+            margin-bottom: 20px;
+        }
+        .creator-name { font-size: 1.3rem; font-weight: 700; color: var(--texto-nome); }
+        .role-badge { color: var(--texto-cargo); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .creator-desc { font-size: 0.9rem; color: var(--texto-desc); font-style: italic; }
+
+        footer { border-top: 1px solid #222; background: #050709; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="/" style="color: var(--cor-detalhe); letter-spacing: 2px;">SUBJECT 217</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fotos">Galeria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#criadores">Equipe</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/download">Downloads</a></li>
+                    
+                    <% if (user) { %>
+                        <li class="nav-item agente-status">
+                            <img src="<%= user.avatar %>" class="agente-img">
+                            <div>
+                                <div class="agente-nome">AGENTE: <%= user.nome.toUpperCase() %></div>
+                                <a href="/logout" style="color: #ff4d4d; font-size: 0.7rem; text-decoration: none;">[ DESCONECTAR ]</a>
+                            </div>
+                        </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link nav-login px-3 ml-lg-3" href="/auth/discord">
+                                <i class="fab fa-discord"></i> FAÇA PARTE DA COMUNIDADE
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero text-center">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="/img/LOOP JOGO.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1 class="display-2 font-weight-bold">SUBJECT 217</h1>
+            <p class="lead text-uppercase" style="letter-spacing: 4px;">Um suspense que não é único para ninguém</p>
+            <a href="/download" class="btn btn-main mt-4">JOGAR AGORA</a>
+        </div>
+    </header>
+
+    <section id="sobre" class="section-padding container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 style="color: var(--cor-detalhe); font-weight: 800;">O EXPERIMENTO</h2>
+                <p class="text-muted">
+                    <strong>Subject 217</strong> é um RPG Top-Down focado em narrativa e sobrevivência. 
+                    Explore laboratórios e desvende segredos ocultos pela sua aventura.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <div class="embed-responsive embed-responsive-16by9 shadow-lg">
+                    <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/tomRneFYqcw" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fotos" class="section-padding bg-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-weight: 800; letter-spacing: 3px;">SCREENSHOTS</h2>
+                <div style="width: 50px; height: 3px; background: var(--cor-detalhe); margin: 10px auto;"></div>
+                <p class="text-muted">Galeria de fotos</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <img src="/img/Tela inicial.png" class="img-fluid rounded img-game" alt="Gameplay 1">
+                </div>
+                <div class="col-md-4 mb-4">
+                    <img src="/img/print1.png" class="img-fluid rounded img-game" alt="Gameplay 2">
+                </div>
+                <div class="col-md-4 mb-4">
+                    <img src="/img/print2.png" class="img-fluid rounded img-game" alt="Gameplay 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="criadores" class="section-padding container">
+        <div class="text-center mb-5">
+            <h2 style="font-weight: 800;">EQUIPE TÉCNICA</h2>
+            <div style="width: 50px; height: 3px; background: var(--cor-detalhe); margin: 10px auto;"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/enzo.jpg" class="creator-img">
+                    <div class="creator-name">Enzo Rodrigues</div>
+                    <span class="role-badge">Developer & Scrum Master</span>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/francogay.jpg" class="creator-img">
+                    <div class="creator-name">Davi Franco</div>
+                    <span class="role-badge">Developer & Animador</span>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/memamaou.jpg" class="creator-img">
+                    <div class="creator-name">Daviadão</div>
+                    <span class="role-badge">Developer</span>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/gusta.jpg" class="creator-img">
+                    <div class="creator-name">José Gustavo</div>
+                    <span class="role-badge">Level Designer</span>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/angelo.jpg" class="creator-img">
+                    <div class="creator-name">Miguel Angelo</div>
+                    <span class="role-badge">Não fez nada</span>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="creator-card text-center">
+                    <img src="/img/peaga.jpg" class="creator-img">
+                    <div class="creator-name">Pedro Henrique</div>
+                    <span class="role-badge">Farmou aura</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 text-center">
+        <p class="text-muted mb-0 small">&copy; The Gamers Productions - 2026.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "axios": "^1.13.2",
+    "dotenv": "^17.4.1",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "mongoose": "^9.1.2",
+    "mongose": "^0.0.2-security",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

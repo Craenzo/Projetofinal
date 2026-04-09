@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBJECT 217 - Acesso ao Sistema</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        :roo
+            --cor-detalhe: #00d4ff; 
+            --bg-dark: #0b0e11;
+            --card-bg: #1c2126;
+        }
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .login-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #3e4756;
+            width: 100%; max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        .form-control {
+            background: #0b0e11;
+            border: 1px solid #3e4756;
+            color: white;
+            border-radius: 2px;
+        }
+        .form-control:focus {
+            background: #0b0e11; color: white;
+            border-color: var(--cor-detalhe);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+        .btn-login {
+            background: var(--cor-detalhe);
+            color: #000; font-weight: bold; border: none;
+            width: 100%; padding: 12px; margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background: white; box-shadow: 0 0 15px var(--cor-detalhe);
+        }
+        .back-link { color: #666; font-size: 0.9rem; text-decoration: none; }
+        .back-link:hover { color: var(--cor-detalhe); }
+    </style>
+</head>
+<body>
+
+    <div class="login-card text-center">
+        <h2 class="mb-4" style="color: var(--cor-detalhe); font-weight: 800; letter-spacing: 2px;">Cadastre-se</h2>
+        <p class="text-muted small mb-4">IDENTIFIQUE-SE PARA FICAR POR DENTRO DAS NOVIDADES DO JOGO</p>
+        
+        <form action="/login" method="POST">
+            <div class="form-group text-left">
+                <label>E-MAIL</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="form-group text-left">
+                <label>SENHA</label>
+                <input type="password" class="form-control" name="senha" required>
+            </div>
+            <button type="submit" class="btn btn-login">ENTRAR NO SISTEMA</button>
+        </form>
+
+        <div class="mt-4">
+            <a href="/" class="back-link">← VOLTAR PARA HOME</a>
+        </div>
+    </div>
+
+</body>
+</html>

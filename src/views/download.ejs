@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBJECT 217 - Download</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #121212; 
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* O Recorte Diagonal da Personagem (Lado Esquerdo/Topo) */
+        .background-diagonal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/img/subjectcatarina.jpg') no-repeat center center;
+            background-size: cover;
+            
+            /* RECORTE INVERTIDO: 
+               Ponto 1: (0 0) Topo-Esquerdo
+               Ponto 2: (100% 0) Topo-Direito
+               Ponto 3: (45% 100%) Base-Meio (Cria a inclinação vindo da direita)
+               Ponto 4: (0 100%) Base-Esquerda
+            */
+            clip-path: polygon(0 0, 100% 0, 45% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        /* Camada escura sobre a imagem para destacar o texto */
+        .background-diagonal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Escurece levemente a foto */
+        }
+
+        /* Conteúdo posicionado no canto inferior direito (área sólida) */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            /* Move o bloco de texto um pouco para a direita para sair de cima da personagem */
+            padding-left: 30%; 
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .protocol-text {
+            font-size: 1rem;
+            color: #2ecc71; /* Verde do protocolo */
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 45px;
+        }
+
+        /* Botão de Download com efeito de preenchimento */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 55px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2ecc71;
+            text-decoration: none;
+            border: 2px solid #2ecc71;
+            background: transparent;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-download:hover {
+            background-color: #2ecc71;
+            color: #000;
+            box-shadow: 0 0 40px rgba(46, 204, 113, 0.5);
+            transform: scale(1.05);
+        }
+
+        .btn-download i {
+            font-size: 1.6rem;
+        }
+
+        .build-info {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-diagonal"></div>
+
+    <main class="main-content">
+        <h1>SUBJECT 217</h1>
+        <p class="protocol-text">Acesse a versão oficial</p>
+
+        <a href="/downloads/Subject217_Alpha.zip" class="btn-download">
+            <i class="fab fa-windows"></i>
+            Download para Windows
+        </a>
+
+        <div class="build-info">
+            VERSÃO ALPHA 1.0.8 | REQUER WINDOWS 12 OU SUPERIOR
+        </div>
+    </main>
+
+</body>
+</html>
